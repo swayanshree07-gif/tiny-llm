@@ -7,6 +7,50 @@ validation perplexity, and sampling with temperature / top-k / top-p.
 It's trained on a subset of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories)
 (CDLA-Sharing-1.0) and writes short coherent stories; fine-tunes add instruction following and a chat mode.
 
+<p align="center"><img src="docs/media/hero_story.gif" width="640" alt="large model writing a story"></p>
+<p align="center"><sub>Real output of <code>scripts/generate.py --ckpt ckpt/large --seed 7</code> (91M model, T=0.8, top-p 0.95), replayed character by character.</sub></p>
+
+## How it fits together
+```mermaid
+flowchart LR
+  A[TinyStories subset<br/>data/raw] --> B[own byte-level BPE<br/>8192 tokens]
+  B --> C[uint16 token .bin<br/>memmap loader]
+  C --> D[GPT pretrain<br/>base 29M / large 91M]
+  D --> E[instruct fine-tune<br/>v1–v4]
+  D --> F[chat fine-tune<br/>chat v1–v3]
+  D --> G[generate.py<br/>stories]
+  F --> H[chat.py<br/>KV cache]
+  D --> I[eval: val ppl, int8,<br/>KV-cache bench → docs/EVAL.md]
+```
+
+### Model (one block, repeated 8× base / 12× large)
+```mermaid
+flowchart TB
+  T[token ids] --> E[token embedding<br/>tied with output head]
+  E --> L1[LayerNorm] --> AT[causal self-attention<br/>RoPE on q,k · SDPA · KV cache]
+  AT --> R1((+))
+  E --> R1
+  R1 --> L2[LayerNorm] --> M[MLP 4× GELU] --> R2((+))
+  R1 --> R2
+  R2 --> LF[final LayerNorm] --> H[logits over 8192 tokens]
+```
+
+### Training loop (`tinyllm/train.py`)
+```mermaid
+flowchart TD
+  S[load config + resume latest ckpt] --> B[sample random 257-token windows]
+  B --> F[bf16 autocast forward, loss / k]
+  F --> G{k micro-batches done?}
+  G -- no --> B
+  G -- yes --> C[clip grads → AdamW step<br/>warmup + cosine LR]
+  C --> V{eval step?}
+  V -- yes --> E[val loss / ppl → metrics.jsonl<br/>save ckpt, keep latest 2]
+  V -- no --> T
+  E --> T{max steps, time budget<br/>or SIGTERM?}
+  T -- no --> B
+  T -- yes --> X[final eval + checkpoint]
+```
+
 ## Quick demo
 ```bash
 bash scripts/demo.sh            # base + large stories, instruct story, scripted chat (~12 s on GPU)
@@ -15,6 +59,10 @@ bash scripts/demo.sh --device cpu
 bash scripts/regress.sh         # one-command regression: pytest, lint, report/EVAL checks, quick demo, disk
 .venv/bin/python scripts/chat.py --ckpt ckpt/chat_large_v3   # interactive chat (/reset, /quit)
 ```
+![chat demo](docs/media/chat_demo.gif)
+
+*Real `scripts/chat.py --ckpt ckpt/chat_large_v3 --seed 3` session (piped input, replayed). Note the story ignores "ball": prompt following is ~20%.*
+
 Needs the checkpoints in `ckpt/` (not in git; train them with the commands below).
 
 See `PLAN.md` for the 30-day plan and `PROGRESS.md` for the daily log.
@@ -90,6 +138,10 @@ scripts/run_sweep.sh       # LR 3e-4 / 1.2e-3 and 32k-token batch (3 x ~10 min G
 runs use different batch sizes). The sweep reuses `ckpt/abl_pos_rope` as its lr 6e-4 / 16k
 baseline, so run `run_abl_pos.sh` first. It deletes the `.pt` files of finished sweep runs
 after plotting (the metrics stay), so the extra disk use is temporary.
+![validation loss](docs/media/val_loss.png)
+
+*Validation loss vs training tokens from `ckpt/{base,large}/metrics.jsonl`: the 91M model reaches lower loss with fewer tokens.*
+
 ### Instruction fine-tune (PLAN Day 27)
 ```bash
 .venv/bin/python scripts/build_instruct.py        # -> data/instruct/{train,valid}.npz + *_prompts.jsonl (~5 s)
@@ -139,10 +191,29 @@ Example session: `samples/chat_session.md`.
 Template: `User: <msg>\nAssistant: <reply><|endoftext|>` per turn (`tinyllm/chat.py`), loss on replies only.
 Results in `docs/chat_finetune.md`.
 
+![follow rate](docs/media/follow_rate.png)
+
+*Share of 200 held-out prompts each fine-tune follows (table in `docs/EVAL.md`). Weighting requested-word tokens ×5 (instruct v4) helped most.*
+
 Generation uses a KV cache by default (`--no-cache` turns it off); greedy output is identical
 either way while the text fits in the 256-token context.
 
+![KV cache speed](docs/media/kv_speed.png)
+
+*Measured tokens/s with and without the KV cache (`docs/infer_bench.md`); the cache wins 8–25× at batch 8–32.*
+
 ## Layout
+```mermaid
+flowchart LR
+  R[tiny-llm] --> P[tinyllm/<br/>model, BPE, data, train,<br/>generate, chat, quant]
+  R --> SC[scripts/<br/>train / generate / chat / eval /<br/>bench / check_* CLIs]
+  R --> CF[configs/<br/>base, large, instruct, chat, sweeps]
+  R --> TS[tests/ pytest]
+  R --> DC[docs/<br/>REPORT, EVAL, benches,<br/>figures/, media/]
+  R --> SM[samples/ generated stories]
+  R --> TL[tools/make_media.py<br/>README visuals]
+  R -.git-ignored.-> DK[data/ ckpt/ .venv/]
+```
 ```
 tinyllm/        device.py, bpe_ref.py, bpe.py, tokenizer.py, data.py, model.py,
                 optim.py (AdamW groups, warmup+cosine), checkpoint.py, train.py, generate.py,

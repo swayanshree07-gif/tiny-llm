@@ -1,0 +1,8 @@
+User: Hello!
+Assistant: Hello! I can write short stories for you. Give me some words or a first sentence.
+
+User: Tell me a story about a cat and a ball.
+Assistant: Once upon a time, there was a cat and a dog. They were best friends. They liked to play and do many things together. One day, they found a bottle of wine. The cat wanted to drink it, but the dog said, "No, we should not drink it."
+The cat did not listen and drank the wine. But soon, she felt bad. Her tummy hurt. The cat said, "I regret not listening to you. I should have listened to you."
+The dog helped the cat feel better. They learned that it is important to listen to friends. They promised to be more careful next time. And they lived happily ever after.
+

@@ -1,0 +1,6 @@
+# checkpoint step 18000, T=0.8 top_k=None top_p=0.95
+--- sample 1 ---
+Once upon a time, there was a big dog named Max. Max loved to play with his ball. One day, Max saw a new friend in the park. The new friend was a little cat named Luna.
+Max and Luna played with the ball all day. They ran and jumped and had so much fun. Max liked Luna very much. They played until the sun went down. Max and Luna were very happy.
+As the sun went down, Max and Luna were tired. They lay down under a big tree. Max gave Luna a big hug. Luna gave Max a little wink. They were the best of friends and loved to play together.
+
