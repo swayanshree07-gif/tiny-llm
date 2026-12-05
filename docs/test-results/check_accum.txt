@@ -1,0 +1,21 @@
+model: {'vocab_size': 8192, 'block_size': 256, 'n_layers': 8, 'n_heads': 8, 'd_model': 512, 'mlp_ratio': 4, 'dropout': 0.0, 'attn_impl': 'sdpa', 'pos': 'rope', 'rope_base': 10000.0, 'grad_checkpoint': False} device: cuda batch: (16, 256)
+[PASS] fp32 grads: 2x(B/2) == 1xB (max rel err 9.06e-07)
+[PASS] fp32 loss: 2x(B/2) == 1xB (9.105911 vs 9.105911)
+[PASS] fp32 grads: 4x(B/4) == 1xB (max rel err 9.08e-07)
+[PASS] fp32 loss: 4x(B/4) == 1xB (9.105911 vs 9.105911)
+[PASS] fp32 grads: 8x(B/8) == 1xB (max rel err 9.57e-07)
+[PASS] fp32 loss: 8x(B/8) == 1xB (9.105912 vs 9.105911)
+[PASS] AdamW step after accum == full-batch step (update rel diff 3.19e-05; update norm 5.378)
+[PASS] autocast logits are bf16 (torch.bfloat16)
+[PASS] bf16 grads ~ fp32 grads (cosine 0.99999)
+[PASS] clip returns pre-clip norm (12.6749 vs 12.6749)
+[PASS] clipped norm == c (4.2250 vs c 4.2250)
+[PASS] clip keeps direction (cosine 1.000000)
+[PASS] clip is a no-op when c > norm 
+[PASS] decay = all dim>=2, no_decay = all dim<2 (33 / 34 tensors)
+[PASS] no bias/LayerNorm param decayed 
+[PASS] tied weight once, totals == num_params (29,377,536 params)
+[PASS] zero-grad AdamW step: decayed *= (1-lr*wd), others unchanged (errors 7.5e-09 / 0.0e+00)
+[INFO] weighted loss, uneven weight sums: 2x(B/2) vs 1xB max rel grad diff 1.13e-06 (global weight-sum normalisation; expected ~1e-6)
+[PASS] peak VRAM < 6.5 GB (3.48 GB)
+RESULT OK

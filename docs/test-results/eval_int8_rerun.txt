@@ -1,0 +1,4 @@
+base-29M: fp32 1.2410 (112 MB) -> int8 1.2412 (44 MB), delta +0.0001; tok/s B1 451->356, B8 3514->2755
+large-91M: fp32 1.2192 (348 MB) -> int8 1.2193 (111 MB), delta +0.0002; tok/s B1 304->238, B8 2416->1757
+wrote docs/test-results/infer_bench_int8_rerun.md
+PASS

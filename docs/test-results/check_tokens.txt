@@ -1,0 +1,18 @@
+[PASS] meta matches tokenizer (vocab 8192, eot 8191)
+--- valid: 5,414,870 tokens (10.3 MiB)
+[PASS] valid: size == meta tokens (meta 5,414,870)
+[PASS] valid: ids < vocab (max 8191)
+[PASS] valid: stories end with EOT (27,630 stories, 196 tokens/story)
+[PASS] valid: compression sane (4.143 bytes/token)
+[PASS] valid: 20 random slices readable (worst 1.000)
+[PASS] valid: whole story decodes (229 tokens)
+sample slice: '?" Tom said, "Yes, I want to be your friend!"\nTom and Sally walked around the factory together. They saw how toys, books, and other things were made. They had a lot of fun studying and being friends. And that is how the funny cat and the little girl became best friends at the'
+--- train: 176,675,676 tokens (337.0 MiB)
+[PASS] train: size == meta tokens (meta 176,675,676)
+[PASS] train: ids < vocab (max 8191)
+[PASS] train: stories end with EOT (895,926 stories, 197 tokens/story)
+[PASS] train: compression sane (4.142 bytes/token)
+[PASS] train: 20 random slices readable (worst 1.000)
+[PASS] train: whole story decodes (265 tokens)
+sample slice: " Tim lost his tie. He did not know where it was. Tim was sad. He looked everywhere. He looked under his bed. He looked in his toy box. But he could not find the tie.\nThen, Tim's mom came into his room. She saw him looking for the tie. She asked,"
+RESULT OK

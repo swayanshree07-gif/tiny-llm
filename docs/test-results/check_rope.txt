@@ -1,0 +1,26 @@
+[PASS] checkpoint ckpt_0040000.pt (step 40000) loads strictly with pos=rope 
+[PASS] base.json model config == checkpoint config 
+model: ckpt/base/ckpt_0040000.pt, {'vocab_size': 8192, 'block_size': 256, 'n_layers': 8, 'n_heads': 8, 'd_model': 512, 'mlp_ratio': 4, 'dropout': 0.0, 'attn_impl': 'sdpa', 'pos': 'rope', 'rope_base': 10000.0, 'grad_checkpoint': False}; 8 val windows of 256
+[PASS] rope_cache shapes (T, D/2) (256, 32)
+[PASS] cos/sin == fp64 reference angles pos * base^(-2i/D) max err 8.9e-06 (theta_0 = 1, theta_last = 1.33e-04)
+[PASS] cos^2 + sin^2 == 1 8.9e-08
+[PASS] model rope buffers == rope_cache(block_size) 
+[PASS] apply_rope == complex reference (interleaved pairs) max err 3.2e-05
+[PASS] norm preserved per vector rel err 2.2e-07
+[PASS] position 0 is the identity 
+[PASS] bf16 input -> bf16 output, close to fp32 rel 5.1e-03
+[PASS] <R_m q, R_n k> depends only on m - n (all 256x256 pairs, head_dim 64) max spread 9.2e-05 (|q||k| = 61.4)
+[PASS] score == closed form sum Re(q_i conj(k_i) e^(j(m-n)theta_i)) max err 9.2e-05
+[PASS] scores vary with the offset (RoPE is not a no-op) std over offsets 6.642, at offset 0/1/10: -9.360 -12.632 -14.322
+[PASS] layer 0: real q.k scores unchanged by position shift s=1/37/256 rel err 2.4e-06 2.7e-06 5.3e-06; vs no rope 1.34 (max |score| 140.2)
+[PASS] layer 7: real q.k scores unchanged by position shift s=1/37/256 rel err 2.7e-06 2.7e-06 5.4e-06; vs no rope 1.57 (max |score| 115.9)
+[PASS] rope model: positions shifted by 1 -> same logits/loss max logit diff 5.1e-05 (max |logit| 23.9); loss 1.35589 vs 1.35589
+[PASS] rope model: positions shifted by 37 -> same logits/loss max logit diff 5.2e-05 (max |logit| 23.9); loss 1.35589 vs 1.35589
+[PASS] rope model: positions shifted by 256 -> same logits/loss max logit diff 6.6e-05 (max |logit| 23.9); loss 1.35589 vs 1.35589
+[PASS] learned-position model (same weights): shifting positions by 1 changes logits max logit diff 11.155
+[PASS] rope causality: future tokens don't change past logits (also with shift 37) past 0.0e+00 / 0.0e+00, future 25.539
+[PASS] pos switch: rope -> no pos_emb + rope buffers; learned -> pos_emb + no rope buffers 
+[PASS] rope buffers are non-persistent (not in state_dict) 
+[PASS] rope + KV cache: greedy decode == uncached (32 tokens) 
+[INFO] <R_0 1, R_d 1> / D for d = 0: +1.000, 1: +0.966, 4: +0.748, 16: +0.605, 64: +0.435, 256: +0.354, 1023: +0.236
+RESULT OK

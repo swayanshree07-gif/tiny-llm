@@ -156,6 +156,7 @@ samples/   generated stories and a chat session
    .venv/bin/python scripts/check_lint.py     # stdlib lint: unused imports, docstrings, type hints
    ```
    You should see all tests pass, with some skipped until the data and checkpoints exist.
+   Latest run: all 145 tests pass and `regress.sh` reports `RESULT OK`. See the [full test results](docs/TEST_RESULTS.md).
 
 4. **Download the data and build the tokenizer**
    ```bash

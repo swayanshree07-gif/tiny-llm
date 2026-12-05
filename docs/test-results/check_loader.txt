@@ -1,0 +1,23 @@
+[PASS] valid: shape/dtype ((32, 256) torch.int64)
+[PASS] valid: y == x shifted by one 
+[PASS] valid: ids in [0, 8192) (min 10, max 8191)
+[PASS] valid: windows == memmap slices (starts 14827..5256196 of max 5,414,612)
+[PASS] valid: starts in range 
+[PASS] valid: seeded + resumable 
+[PASS] valid: cuda batch == cpu batch 
+[PASS] valid: loader faster than training (70.35M tok/s to GPU, 799x training)
+[PASS] train: shape/dtype ((32, 256) torch.int64)
+[PASS] train: y == x shifted by one 
+[PASS] train: ids in [0, 8192) (min 10, max 8191)
+[PASS] train: windows == memmap slices (starts 483825..171506397 of max 176,675,418)
+[PASS] train: starts in range 
+[PASS] train: seeded + resumable 
+[PASS] train: cuda batch == cpu batch 
+[PASS] train: loader faster than training (41.03M tok/s to GPU, 466x training)
+[PASS] instruct train.npz: shape/dtype (33,036 rows x 256)
+[PASS] instruct train.npz: targets == next token (65.9% target tokens)
+[PASS] instruct train.npz: ids in range 
+[PASS] instruct valid.npz: shape/dtype (818 rows x 256)
+[PASS] instruct valid.npz: targets == next token (66.8% target tokens)
+[PASS] instruct valid.npz: ids in range 
+RESULT OK

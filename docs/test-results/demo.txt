@@ -1,0 +1,43 @@
+=== 1. base model (8x512, ~30M params): 2 stories ===
+# checkpoint step 40000, T=0.8 top_k=None top_p=0.95
+--- sample 1 ---
+Once upon a time, there was a little girl named Sue. She had a great big toy box. Sue loved to play with her toys every day. One day, she found a small pill in her toy box. She did not know what it was, but she thought it was a toy.
+Sue took the pill to her mom. Her mom told her it was not a toy, but a pill. Sue's mom said it was not good to play with things that do not belong to her. Sue listened to her mom and put the pill back. She felt safe knowing it was something she did not know.
+One day, Sue's friend Tom came to play. Tom saw the pill and asked if he could play with it. Sue told him it was not a toy, but a pill to feel cool. Tom and Sue played with their toys and had a lot of fun. They knew they were safe and happy because they listened to Sue's mom.
+
+--- sample 2 ---
+Once upon a time, there was a little boy named Tom. Tom was an obedient boy who always listened to his mom and dad. One day, Tom's mom asked him to go to the store to buy some milk. Tom was excited because he loved milk.
+At the store, Tom saw a big cow. The cow was very big and very tall. Tom thought the cow could be his friend. He asked his mom if he could ride the cow. His mom said yes, but they had to be careful.
+Tom and the cow went to the milk. Tom put the milk in his basket and the cow helped him carry it. They went back home, and Tom's mom gave him a big bowl of milk. Tom was very happy and couldn't wait to ride the cow again.
+
+
+=== 2. large model (91M params): 1 story ===
+# checkpoint step 18000, T=0.8 top_k=None top_p=0.95
+--- sample 1 ---
+Lily found a tiny door in the tree. She opened the door and saw a tiny room. The room was just the right size for her to use. Lily said, "Wow, this is the perfect place for my nap!" She laid down on the soft grass and closed her eyes.
+As she napped, Lily had a dream. In her dream, she saw a big, happy family of birds. They flew around the tree, singing and playing. When Lily woke up, she saw the birds flying back to her. She said, "Thank you, birds, for letting me nap here!" And from that day on, Lily and the birds were the best of friends.
+
+
+=== 3. instruction fine-tune (v4) ===
+# checkpoint step 2000, T=0.8 top_k=None top_p=0.95
+--- sample 1 ---
+Prompt: Write a story that uses the words dog, ball, park.
+Story: Once upon a time, there was a cute little dog. The dog loved to play with a ball. One day, the ball rolled into a big box. The dog was sad because it could not get the ball.
+The dog tried to get the ball out of the box. It pushed and pushed, but the ball did not move. The dog was very tired. It wanted to surrender and rest.
+Then, a big truck came. The truck had a big load of toys. The dog was happy! It got the ball and took it to play. The dog and the truck became best friends.
+
+
+=== 4. scripted chat (chat v3) ===
+User: Tell me a story about a cat who wants to fly.
+Assistant: Once upon a time, there was a cute little dog. The dog loved to play and run. One day, the dog found a big bone. The dog was very happy.
+The dog wanted to play a game with the bone. The dog decided to bury the bone in the ground. The dog dug a hole and put the bone in it. Then, the dog covered the hole with dirt.
+After the dog buried the bone, it was time to play. The dog ran and jumped in the hole. The dog played and played until it was time to go home. The cute dog was tired, but happy.
+
+[dropped 1 old turn(s) to fit the context]
+User: What happens next?
+Assistant: One day, a boy named Tim went to the park with his mom. Tim had a big bag with him. He was very happy. He wanted to unpack his bag and play with his toys.
+At the park, Tim met a girl named Sue. Sue had a toy that looked like a marriage. Tim said, "Wow! I like your marriage. Can we play together?" Sue said, "Yes, let's play!" They played with their toys and had a lot of fun.
+After playing, Tim and Sue sat down to eat some food. Tim had a harsh apple. He said, "I don't like this apple. It tastes bad." Sue looked at the apple and said, "I like this apple too!" They ate the apple and played more. Then, Tim went home with his mom, happy that he made a new friend.
+
+
+[demo] DONE

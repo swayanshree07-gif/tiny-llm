@@ -1,0 +1,8 @@
+[PASS] unicode round-trip 
+[PASS] EOT is one special id [8191]
+[PASS] decode(encode(x)) == x (21.4 MiB)
+[PASS] encoding matches token file (5,414,870 tokens, file 5,414,870)
+[PASS] ids in range 
+[PASS] EOT count == stories (27,630 stories)
+compression: 4.143 bytes/token; encode 11.0 MiB/s
+RESULT OK

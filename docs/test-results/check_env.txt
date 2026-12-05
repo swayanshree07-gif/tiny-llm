@@ -1,0 +1,11 @@
+python      : 3.12.3
+torch       : 2.11.0+cu128 (cuda build 12.8)
+gpu         : NVIDIA GeForce RTX 5050 Laptop GPU (sm_120), 7.53 GiB
+arch list   : ['sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120']
+autocast    : torch.bfloat16
+matmul err  : 2.88e-03 (bf16 vs fp32)
+bf16 matmul : 11.6 TFLOP/s
+sdpa causal : ok, out (8, 8, 256, 64)
+backward    : ok
+peak alloc  : 360 MiB (budget 6.5 GiB)
+RESULT      : OK

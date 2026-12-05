@@ -1,0 +1,15 @@
+model: ckpt/base/ckpt_0040000.pt (step 40000), 8 val windows of 256
+[PASS] layer 0 attention manual == sdpa (fp32) max|diff| 3.28e-07, max|y| 0.42
+[PASS] layer 7 attention manual == sdpa (fp32) max|diff| 5.48e-06, max|y| 14.88
+[PASS] model logits manual == sdpa (fp32) max|diff| 4.77e-05
+[PASS] model loss manual == sdpa (fp32) 1.355887 vs 1.355887
+[PASS] model loss manual ~ sdpa (bf16 autocast) 1.3554 vs 1.3557 (fp32 1.3559)
+[PASS] manual: future tokens don't change past logits past max|diff| 0.0e+00, future 25.54
+[PASS] sdpa: future tokens don't change past logits past max|diff| 0.0e+00, future 25.54
+[PASS] manual: grad of logit 85 is zero for all later inputs, nonzero for earlier max later 0.0e+00, nonzero earlier 86/86
+[PASS] sdpa: grad of logit 85 is zero for all later inputs, nonzero for earlier max later 0.0e+00, nonzero earlier 86/86
+[PASS] cached chunk (start>0, T>1): manual == sdpa max|diff| 4.63e-05
+[PASS] cached chunk == uncached full forward max|diff| 4.39e-05
+[INFO] manual: fwd+bwd bf16 batch (32, 256): 51.2k tok/s, peak 3.70 GB
+[INFO] sdpa: fwd+bwd bf16 batch (32, 256): 69.7k tok/s, peak 3.02 GB
+RESULT OK

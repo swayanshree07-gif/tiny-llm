@@ -1,0 +1,7 @@
+PASS  pytest
+PASS  lint
+PASS  report
+PASS  eval_links
+PASS  demo_quick
+PASS  disk (10844098030 bytes)
+RESULT OK

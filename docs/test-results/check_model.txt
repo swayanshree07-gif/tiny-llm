@@ -1,0 +1,30 @@
+config: base.json {'vocab_size': 8192, 'block_size': 256, 'n_layers': 8, 'n_heads': 8, 'd_model': 512, 'mlp_ratio': 4, 'dropout': 0.0, 'attn_impl': 'sdpa', 'pos': 'rope', 'rope_base': 10000.0, 'grad_checkpoint': False}; 8 val windows of 256
+[PASS] [learned] param count == formula 29,508,608 vs 29,508,608
+[PASS] [learned] head tied to tok_emb 
+[PASS] [learned] init stds / LayerNorm params as designed 
+[PASS] [learned] logits shape/dtype/finite (8, 256, 8192) torch.float32
+[PASS] [learned] bf16 autocast forward finite loss 9.0744
+[PASS] [learned] init loss ~ ln(V) on real tokens 9.0742 vs ln(8192) = 9.0109; entropy 8.9081; self-token logit +1.144; logit std 0.453
+[PASS] [learned] init predictions near-uniform entropy 8.9081
+[PASS] [learned] residual stream std bounded at init per layer 0.028 0.065 0.090 0.109 0.128 0.143 0.158 0.172 0.185 (x6.5)
+[PASS] [learned] whole-model causality (eval + train mode) past diff 0.0e+00 / train 0.0e+00, future 2.739
+[PASS] [learned] all 68 params get finite non-zero grads 
+[PASS] [learned] 20 AdamW steps on one batch lower the loss 9.074 -> 5.286
+[PASS] [rope] param count == formula 29,377,536 vs 29,377,536
+[PASS] [rope] head tied to tok_emb 
+[PASS] [rope] init stds / LayerNorm params as designed 
+[PASS] [rope] logits shape/dtype/finite (8, 256, 8192) torch.float32
+[PASS] [rope] bf16 autocast forward finite loss 9.0805
+[PASS] [rope] init loss ~ ln(V) on real tokens 9.0805 vs ln(8192) = 9.0109; entropy 8.9074; self-token logit +1.180; logit std 0.455
+[PASS] [rope] init predictions near-uniform entropy 8.9074
+[PASS] [rope] residual stream std bounded at init per layer 0.020 0.062 0.088 0.109 0.128 0.146 0.162 0.176 0.191 (x9.4)
+[PASS] [rope] whole-model causality (eval + train mode) past diff 0.0e+00 / train 0.0e+00, future 3.057
+[PASS] [rope] all 67 params get finite non-zero grads 
+[PASS] [rope] 20 AdamW steps on one batch lower the loss 9.081 -> 5.285
+[PASS] MLP hidden width == mlp_ratio * d and output (B, T, d) hidden 2048
+[PASS] Block with zeroed residual projections is the identity (pre-LN residual form) 
+[PASS] LayerNorm output has per-token mean 0, std 1 
+[PASS] checkpoint ckpt_0040000.pt (step 40000) loads strictly 
+[PASS] checkpoint param count == formula 29,377,536 (29,377,536 non-embedding)
+[PASS] trained val loss far below ln(V) 1.3559 (ppl 3.88) vs init ~9.01
+RESULT OK

@@ -1,0 +1,23 @@
+config schedule: lr 0.0006 -> 6e-05, warmup 500, max_steps 40000
+[PASS] lr_at == closed form at every step (max rel err 0.0e+00)
+[PASS] warmup starts at lr/warmup (1.200e-06)
+[PASS] lr reached at end of warmup 
+[PASS] warmup is linear 
+[PASS] midpoint == (lr+min_lr)/2 (3.300e-04)
+[PASS] min_lr at max_steps and after 
+[PASS] monotone non-increasing after warmup 
+[PASS] no step jumps more than lr/warmup (1.20e-06)
+[PASS] lr never below min_lr after warmup 
+[PASS] CLI run exit 0 
+[PASS] config.json has the overrides (max_steps 120, lr 0.0006)
+[PASS] one log record per step (120 records)
+[PASS] logged LR == schedule at every step (max rel err 0.0e+00)
+  lr: step 1 3.000e-05, step 20 6.000e-04, step 120 6.013e-05
+[PASS] last update ~ min_lr (within 1% of lr-min_lr) (6.0133e-05)
+[PASS] losses finite 
+[PASS] loss went down (8.287 -> 3.942)
+[PASS] peak VRAM < 6.5 GB (0.97 GB)
+[PASS] no checkpoints written 
+[PASS] figures written (lr_schedule.png, lr_run.png)
+[PASS] temp dir removed 
+RESULT OK

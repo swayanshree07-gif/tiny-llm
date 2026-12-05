@@ -5,6 +5,7 @@
 set -u
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python
+unset PYTHONPATH  # a sourced ROS/other env can inject foreign pytest plugins into the venv
 fail=0
 step() { local name=$1; shift
   if timeout 900 "$@" >/tmp/tinyllm_regress_$$.log 2>&1; then echo "PASS  $name"

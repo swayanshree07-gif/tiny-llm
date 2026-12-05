@@ -1,0 +1,9 @@
+base-29M (step 40000) fp32 B=1: no cache 350 tok/s, cache 596 tok/s, x1.70, identical=True (1.0000)
+base-29M (step 40000) fp32 B=8: no cache 526 tok/s, cache 4738 tok/s, x9.01, identical=True (1.0000)
+base-29M (step 40000) bf16 B=1: no cache 498 tok/s, cache 460 tok/s, x0.92, identical=False (0.8024)
+base-29M (step 40000) bf16 B=8: no cache 1614 tok/s, cache 3606 tok/s, x2.23, identical=False (0.7182)
+large-91M (step 18000) fp32 B=1: no cache 121 tok/s, cache 61 tok/s, x0.50, identical=True (1.0000)
+large-91M (step 18000) fp32 B=8: no cache 165 tok/s, cache 268 tok/s, x1.62, identical=True (1.0000)
+large-91M (step 18000) bf16 B=1: no cache 28 tok/s, cache 26 tok/s, x0.92, identical=True (1.0000)
+large-91M (step 18000) bf16 B=8: no cache 589 tok/s, cache 1190 tok/s, x2.02, identical=True (1.0000)
+wrote docs/test-results/infer_bench_rerun.md
