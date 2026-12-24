@@ -1,4 +1,4 @@
-"""Size the "larger model" (PLAN Day 15): throughput + peak VRAM of bigger candidates, bf16, compiled.
+"""Size the "larger model": throughput + peak VRAM of bigger candidates, bf16, compiled.
 
   timeout 20m .venv/bin/python scripts/bench_large.py --out docs/bench_large.md
 Uses `bench()` from scripts/bench.py (random tokens, AdamW step, peak = max_memory_allocated).

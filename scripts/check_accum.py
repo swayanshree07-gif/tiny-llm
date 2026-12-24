@@ -1,4 +1,4 @@
-"""Re-runnable check of gradient accumulation, clipping, AdamW decay groups and bf16 autocast (PLAN Day 12).
+"""Re-runnable check of gradient accumulation, clipping, AdamW decay groups and bf16 autocast.
 
 Uses the real `tinyllm.train.accumulate_grads`, `tinyllm.optim.make_optimizer` and the full-size model
 (configs/base.json, dropout 0) on real training text, and checks:

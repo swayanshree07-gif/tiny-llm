@@ -1,4 +1,4 @@
-"""Chat template and chat fine-tune data (PLAN Day 21).
+"""Chat template and chat fine-tune data.
 
 Template (plain text on the existing 8192 vocab, no new special tokens):
 

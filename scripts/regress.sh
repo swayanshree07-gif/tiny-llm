@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-command regression check for the finished project (Day 26 extra).
+# One-command regression check for the finished project (extra).
 # Runs: pytest, lint, report check, EVAL.md link check, quick demo, disk budget (< 12 GB).
 # Usage: bash scripts/regress.sh   -> prints PASS/FAIL per step, exit 0 only if all pass.
 set -u

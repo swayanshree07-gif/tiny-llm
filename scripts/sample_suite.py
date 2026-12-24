@@ -1,4 +1,4 @@
-"""Fixed prompts x sampling settings -> markdown file with samples and quality stats (PLAN Day 26).
+"""Fixed prompts x sampling settings -> markdown file with samples and quality stats.
 
   .venv/bin/python scripts/sample_suite.py --ckpt ckpt/base --out samples/final.md
 Seeds are fixed, so rerunning on the same checkpoint gives the same file.

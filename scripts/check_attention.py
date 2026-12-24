@@ -1,4 +1,4 @@
-"""Re-runnable check of causal self-attention on the trained model (PLAN Day 8).
+"""Re-runnable check of causal self-attention on the trained model.
 
 The unit tests (tests/test_attention.py) use small random modules. This script repeats the checks
 on the real checkpoint (default ckpt/base) and real validation text, where activations are

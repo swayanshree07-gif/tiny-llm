@@ -1,4 +1,4 @@
-"""Int8 weight-only quantization: val loss, size and speed vs the float model (PLAN Day 25).
+"""Int8 weight-only quantization: val loss, size and speed vs the float model.
 
   .venv/bin/python scripts/eval_int8.py ckpt/base ckpt/large --labels base-29M large-91M \
       --out docs/infer_bench_int8.md

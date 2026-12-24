@@ -1,4 +1,4 @@
-"""Inference speed benchmark across models, precisions, batch sizes, cache on/off (PLAN Day 24).
+"""Inference speed benchmark across models, precisions, batch sizes, cache on/off.
 
   .venv/bin/python scripts/infer_bench.py ckpt/base ckpt/large --labels base-29M large-91M \
       --out docs/infer_bench.md

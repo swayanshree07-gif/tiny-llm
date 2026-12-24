@@ -1,4 +1,4 @@
-# Large (91M) vs base (29M) — Day 20 comparison (done on Day 18, 2026-11-09)
+# Large (91M) vs base (29M): comparison (2026-11-09)
 
 Both models: same tokenizer (8192 BPE), RoPE, block 256, 16,384 tokens/step, cosine LR, bf16.
 Base: 8×512, 40,000 steps (655M tokens). Large: 12×768, 18,000 steps (295M tokens).
@@ -46,4 +46,4 @@ Sample suites (6 prompts × 4 settings, seed 1234): base `samples/suite_step4000
 - Both models end every sample with `<|endoftext|>`; repetition stats are low for both and mixed (no clear winner per setting; 6 samples each is noisy) — at this
   scale the difference shows mostly in loss, less in the simple surface stats. Reading samples, both are fluent;
   the large model's stories are slightly more consistent (names, objects) but this is a qualitative impression.
-- The large model is the base for the chat fine-tune (Days 21–22).
+- The large model is the base for the chat fine-tune.

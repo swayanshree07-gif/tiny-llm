@@ -1,4 +1,4 @@
-"""Re-runnable check of the warmup + cosine LR schedule and the JSON config + CLI (PLAN Day 13).
+"""Re-runnable check of the warmup + cosine LR schedule and the JSON config + CLI.
 
   1. schedule values (`tinyllm.optim.lr_at`) for the config's own lr/min_lr/warmup/max_steps vs an
      independent closed form at every step: linear warmup to lr, lr exactly at the end of warmup,

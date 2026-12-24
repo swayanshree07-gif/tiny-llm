@@ -1,4 +1,4 @@
-"""Instruction-style fine-tune data (PLAN Day 27), built from the stories we already have.
+"""Instruction-style fine-tune data, built from the stories we already have.
 
 No extra download: each story is turned into a (prompt, story) pair whose prompt can be
 checked automatically afterwards.
@@ -40,7 +40,7 @@ say see she so some than that the their them then there they thing things this t
 two up upon us very was way we went were what when where which while who why will with would
 yes you your
 """.split())
-# whole lowercase words only. Before Day 8 this was r"[a-z]{4,}", which also matched the tail of
+# whole lowercase words only. This used to be r"[a-z]{4,}", which also matched the tail of
 # capitalised words ("Suddenly" -> "uddenly", "Tommy" -> "ommy"): ~9% of v1/v2 "words" prompts asked
 # for a fragment that no story can contain. Capitalised words (names, sentence starts) are skipped.
 _WORD = re.compile(r"(?<![A-Za-z])[a-z]{4,}(?![A-Za-z])")

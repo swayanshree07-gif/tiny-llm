@@ -1,4 +1,4 @@
-"""Score checkpoints on the same fixed validation windows -> markdown table (PLAN Day 20/26).
+"""Score checkpoints on the same fixed validation windows -> markdown table.
 
   .venv/bin/python scripts/eval_ppl.py ckpt/base ckpt/large --labels base-29M large-91M \
       --iters 200 --out docs/large_vs_base.md

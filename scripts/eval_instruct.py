@@ -1,4 +1,4 @@
-"""Prompt-following eval for the Day 27 fine-tune: how often does a model do what the prompt asks?
+"""Prompt-following eval for the fine-tune: how often does a model do what the prompt asks?
 
 For n held-out prompts from data/instruct/valid_prompts.jsonl, generate a story (seeded sampling,
 T=0.8 top-p=0.95 by default, or greedy) and check it with tinyllm.instruct.follows:

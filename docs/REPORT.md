@@ -1,4 +1,4 @@
-# tiny-llm — final report (PLAN Day 29, 2026-11-10)
+# tiny-llm — final report
 
 GPT-style language models written from scratch in PyTorch (own BPE tokenizer, transformer, training loop,
 sampling, KV cache, int8 quantization, chat fine-tune) and trained on a 700 MiB subset of TinyStories on one
@@ -250,7 +250,7 @@ the chat fine-tune; int8 for speed.
 
 ### 7.1 Positions ablation
 Same 8×512 model and 16k-token batch as the main run, 3000 steps (49.2M tokens) each with its own
-warmup 300 + cosine schedule (`scripts/run_abl_pos.sh`, Day 6).
+warmup 300 + cosine schedule (`scripts/run_abl_pos.sh`).
 
 ![positions ablation](figures/abl_pos.png)
 
@@ -266,7 +266,7 @@ CPU jobs ran alongside it; the extra rotation costs a few % at most.
 
 ### 7.2 LR / batch sweep
 Equal 49.2M-token budget, 8×512 model, each run with its own warmup + cosine (to lr/10)
-(`scripts/run_sweep.sh`, Day 6). The baseline is the positions-ablation RoPE run.
+(`scripts/run_sweep.sh`). The baseline is the positions-ablation RoPE run.
 
 ![LR / batch sweep](figures/sweep.png)
 

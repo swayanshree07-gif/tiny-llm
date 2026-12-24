@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Day 21 ablation: RoPE vs learned positions, same model/budget (8x512, 3000 steps, 49M tokens each).
+# Ablation: RoPE vs learned positions, same model/budget (8x512, 3000 steps, 49M tokens each).
 # Each run is capped by `timeout` (and max_minutes=20 in its config). ~10 min each at ~88k tok/s.
 # Afterwards: docs/figures/abl_pos.png + docs/abl_pos_table.md. Re-running resumes/finishes cleanly.
 set -u

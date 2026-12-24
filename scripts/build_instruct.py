@@ -1,4 +1,4 @@
-"""Build the Day 27 instruction fine-tune set from the existing token files (no download).
+"""Build the instruction fine-tune set from the existing token files (no download).
 
 -> data/instruct/{train,valid}.npz with x (uint16) and y (int16, -100 = no loss)
    and data/instruct/{split}_prompts.jsonl (prompt + spec, for prompt-following evals).
