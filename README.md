@@ -1,5 +1,7 @@
 # tiny-llm — a small GPT language model from scratch
 
+[![tests](https://github.com/swayanshree07-gif/tiny-llm/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/swayanshree07-gif/tiny-llm/actions/workflows/tests.yml)
+
 tiny-llm is a GPT-style language model written from scratch in PyTorch, without the `transformers` library.
 It includes its own byte-level BPE tokenizer, a decoder-only transformer, and a full training loop with
 mixed precision, gradient accumulation, cosine LR and checkpoint/resume. It also has validation perplexity
