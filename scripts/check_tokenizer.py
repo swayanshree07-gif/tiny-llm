@@ -1,4 +1,4 @@
-"""Re-runnable check of the final tokenizer and the token files (PLAN Day 5/6).
+"""Re-runnable check of the final tokenizer and the token files.
 
 For a split (default: valid, the full file):
   1. encode(normalised raw) -> decode == normalised raw     (round-trip)

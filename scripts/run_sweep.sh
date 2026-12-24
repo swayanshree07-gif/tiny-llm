@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Day 23 sweep: learning rate and batch size at an equal token budget (49M tokens, 8x512 model).
+# Sweep: learning rate and batch size at an equal token budget (49M tokens, 8x512 model).
 #   baseline   = ckpt/abl_pos_rope (lr 6e-4, 16k tok/step, 3000 steps) from scripts/run_abl_pos.sh
 #   lr 3e-4, lr 1.2e-3 (16k tok/step, 3000 steps); bs32k (lr 6e-4, 32k tok/step, 1500 steps)
 # Each run: `timeout 22m` (+ max_minutes=20 in config), ~10 min at ~88k tok/s. A run whose

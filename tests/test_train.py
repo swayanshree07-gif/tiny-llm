@@ -218,7 +218,7 @@ def test_weights_only_checkpoint(data_dir, tmp_path):
 
 
 def test_weighted_accum_matches_one_batch_with_skewed_weights():
-    """Day 27 fix: k micro-batches with very different weight sums == one big batch."""
+    """Fix: k micro-batches with very different weight sums == one big batch."""
     from contextlib import nullcontext
     torch.manual_seed(0)
     m = GPT(MCFG)

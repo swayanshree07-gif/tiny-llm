@@ -1,4 +1,4 @@
-"""Re-runnable check of the minimal training loop: overfit a single batch (PLAN Day 11).
+"""Re-runnable check of the minimal training loop: overfit a single batch.
 
 Drives the real `tinyllm.train.train()` (the same function `scripts/train.py` uses) with
 `overfit_one_batch=True` at full model size on real training text, and checks:

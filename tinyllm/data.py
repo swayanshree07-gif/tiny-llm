@@ -24,7 +24,7 @@ class TokenDataset:
 
         Starts are uniform in [0, n - T - 2], so the file's final token (the EOT of the last
         story) is never a target. Kept on purpose: widening the range would change the seeded
-        validation windows and break comparability with earlier runs' val loss (Day 7 note).
+        validation windows and break comparability with earlier runs' val loss.
         """
         return len(self.data) - self.block_size - 2
 

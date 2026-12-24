@@ -1,4 +1,4 @@
-"""Re-runnable check of RoPE (rotary position embeddings) and the learned/rope switch (PLAN Day 10).
+"""Re-runnable check of RoPE (rotary position embeddings) and the learned/rope switch.
 
 The unit tests (tests/test_rope.py) check the relative-position property on one random 16-dim pair.
 This script checks RoPE exhaustively at the real head size (configs/base.json: head_dim 64, block 256)

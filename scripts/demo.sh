@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Final demo (PLAN Day 30): load the trained checkpoints and show what they do.
+# Final demo: load the trained checkpoints and show what they do.
 #   1. env check (GPU or CPU)   2. base model stories   3. large model story
 #   4. instruction-following story   5. a scripted chat with the chat model
 # Every step runs under `timeout`. Usage: bash scripts/demo.sh [--device cpu|cuda] [--quick]

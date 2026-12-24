@@ -1,4 +1,4 @@
-"""Check docs/REPORT.md (PLAN Day 29): required sections, every relative link/image exists, at least the main loss
+"""Check docs/REPORT.md: required sections, every relative link/image exists, at least the main loss
 PNGs are embedded, and every val loss in the EVAL.md perplexity table also appears in the report (so the two agree).
 
   .venv/bin/python scripts/check_report.py [--report docs/REPORT.md] [--eval docs/EVAL.md]

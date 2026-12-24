@@ -2,7 +2,7 @@
 
 Training repeatedly counts all adjacent pairs and merges the most frequent one.
 Ties are broken by the smallest pair (lexicographic on token ids) so results are
-deterministic; the fast trainer (Day 4) must reproduce the same merges.
+deterministic; the fast trainer must reproduce the same merges.
 Token ids 0..255 are raw bytes; merge i creates id 256 + i.
 """
 from __future__ import annotations

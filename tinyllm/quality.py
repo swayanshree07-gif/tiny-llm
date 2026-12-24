@@ -1,4 +1,4 @@
-"""Cheap, automatic text-quality signals for generated stories (PLAN Day 26).
+"""Cheap, automatic text-quality signals for generated stories.
 
 These don't measure "coherence", but catch the usual failure modes of small LMs:
 degenerate loops (high repeated-n-gram fraction, low distinct-n) and stories that never end.

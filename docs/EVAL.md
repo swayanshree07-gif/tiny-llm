@@ -1,4 +1,4 @@
-# Evaluation report (PLAN Day 26)
+# Evaluation report
 
 Regenerate with `timeout 1200 .venv/bin/python scripts/make_eval.py` (≈ 2 min on the RTX 5050). Perplexity is measured by the script; follow rates and ablation/sweep tables are copied from the docs their own scripts wrote (linked).
 

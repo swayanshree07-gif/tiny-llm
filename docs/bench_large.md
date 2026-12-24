@@ -11,7 +11,7 @@
 | 120M d768 L16 | 32 | 119.6 | 23.4k | 5.98 | yes | 214 |
 | 120M d768 L16 +ckpt | 32 | 119.6 | 20.0k | 2.40 | yes | 250 |
 
-## Decision (Day 15, 2026-11-09)
+## Decision
 Chosen: **91M d768 L12, micro-batch 32 × grad_accum 2 (16,384 tok/step), no gradient checkpointing**
 (`configs/large.json`). It fits with margin (4.6 GB in the bench, 4.96 GB peak in the real run, budget 6.5 GB) and
 checkpointing would cost ~15% speed for VRAM we don't need. The 120M L16 model fits too (5.98 GB) but is ~25% slower,

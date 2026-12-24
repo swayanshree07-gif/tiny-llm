@@ -1,4 +1,4 @@
-"""scripts/chat.py driven through stdin with a tiny random model (PLAN Day 23)."""
+"""scripts/chat.py driven through stdin with a tiny random model."""
 import importlib.util
 import io
 import sys

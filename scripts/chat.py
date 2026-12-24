@@ -1,4 +1,4 @@
-"""Interactive multi-turn chat with a chat fine-tuned checkpoint (PLAN Day 23).
+"""Interactive multi-turn chat with a chat fine-tuned checkpoint.
 
 Reads one user message per line from stdin, prints the assistant reply. Uses the chat template from
 tinyllm/chat.py, the KV cache (generate(..., use_cache=True)) and stops at the reply's EOT.

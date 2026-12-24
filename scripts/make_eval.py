@@ -1,4 +1,4 @@
-"""Regenerate the evaluation report docs/EVAL.md (PLAN Day 26).
+"""Regenerate the evaluation report docs/EVAL.md.
 
   timeout 1200 .venv/bin/python scripts/make_eval.py            # full: scores all checkpoints on the GPU
   .venv/bin/python scripts/make_eval.py --check                  # only verify links/sources of the existing EVAL.md
@@ -95,7 +95,7 @@ def score_all(iters: int, bs: int, seed: int, device_name: str) -> list[dict]:
 
 def render(rows: list[dict], iters: int, bs: int, seed: int) -> str:
     base = next(r for r in rows if r["label"] == "base-29M")["loss"]
-    L = ["# Evaluation report (PLAN Day 26)", "",
+    L = ["# Evaluation report", "",
          "Regenerate with `timeout 1200 .venv/bin/python scripts/make_eval.py` (≈ 2 min on the RTX 5050). "
          "Perplexity is measured by the script; follow rates and ablation/sweep tables are copied from the docs "
          "their own scripts wrote (linked).", "",

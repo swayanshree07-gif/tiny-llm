@@ -1,4 +1,4 @@
-"""Int8 weight-only quantization, per output channel, symmetric (PLAN Day 25). Own code, no libraries.
+"""Int8 weight-only quantization, per output channel, symmetric. Own code, no libraries.
 
 Each nn.Linear weight W (out, in) becomes int8 Q and an fp32 scale s (out,) with s = max|W_row| / 127,
 Q = round(W / s) clamped to [-127, 127]. At run time W ≈ Q * s is dequantized to the activation dtype

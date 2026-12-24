@@ -1,4 +1,4 @@
-"""Re-runnable check of the full GPT model: MLP, Block, LayerNorm, init, param count (PLAN Day 9).
+"""Re-runnable check of the full GPT model: MLP, Block, LayerNorm, init, param count.
 
 The unit tests (tests/test_model.py) use a tiny d=64 model with random targets. This script repeats the
 checks at the real size (configs/base.json, d=512, 8 layers) on real validation text, where effects that

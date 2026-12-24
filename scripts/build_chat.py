@@ -1,4 +1,4 @@
-"""Build the chat fine-tune set (PLAN Day 21) from our own stories (no download).
+"""Build the chat fine-tune set from our own stories (no download).
 
 -> data/chat/{train,valid}.npz with x (uint16) and y (int16, -100 = no loss: user turns, padding)
    and data/chat/{split}_convs.jsonl (messages + checkable specs, for evals and chat tests).

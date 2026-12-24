@@ -1,4 +1,4 @@
-"""Re-runnable check of checkpointing + exact resume (PLAN Day 14).
+"""Re-runnable check of checkpointing + exact resume.
 
 Drives the real `tinyllm.train.train()` at full model size on real training text:
 

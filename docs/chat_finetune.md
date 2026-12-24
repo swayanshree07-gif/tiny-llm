@@ -1,4 +1,4 @@
-# Chat fine-tune (PLAN Days 21–22), 2026-11-09
+# Chat fine-tune, 2026-11-09
 
 ## Template (`tinyllm/chat.py`)
 Plain text on the existing 8192 vocab, no new tokens:
@@ -35,12 +35,12 @@ request wrapped in the chat template.
 | chat_large_v2 (+word tokens ×5) | 600, 5e-5 | 1.065 | 14.0% | 65.7% | 3.0% | 26.5% |
 | instruct_v4 (29M, reference) | 2000 | – | 25.0% | ~88% | 11.5% | 52% |
 
-Result: chat formatting works (replies end with EOT 194–196/200), but the Day 22 check (≥ 25%) is **not met yet**.
+Result: chat formatting works (replies end with EOT 194–196/200), but the check (≥ 25%) is **not met yet**.
 Val loss plateaus by step ~100, so more steps of the same data don't help. Likely causes: only ~half the word
 requests use 3 words (eval always asks for 3), words come half from "any" content words, and v4 trained 2000 steps on
 132k rows. Next attempt: always-3-word requests with salient words, more rows, weight ×5, compare.
 
-## v3: always-3-word requests (2026-11-09, Day 20 session)
+## v3: always-3-word requests (2026-11-09)
 `build_chat.py --mode three --out data/chat_v3`: 70% word requests, always 3 words (salient words when the story has
 ≥ 3, else any content words, 70/30), 22% begins, rest free; 33,778 train / 585 valid rows. `configs/chat_large_v3.json`:
 1000 steps from `ckpt/large`, word tokens ×5, `save_optimizer: false` (weights-only checkpoint, 0.36 GB instead of
@@ -50,6 +50,6 @@ requests use 3 words (eval always asks for 3), words come half from "any" conten
 |---|---|---|---|---|---|
 | chat_large_v3 | 1.311 → 1.108 (flat from step 100) | **20.5%** | 68.6% | 10.3% | 42.6% |
 
-Best chat model so far (v1 15.5%, v2 14.0%), still below v4's 25%: the Day 22 check is **not met**. Decision: accept
-v3 as the chat model and move on to `chat.py` (Day 23). Ideas left: more word-request rows (v4 had 132k), a lower
+Best chat model so far (v1 15.5%, v2 14.0%), still below v4's 25%: the check is **not met**. Decision: accept
+v3 as the chat model and move on to `chat.py`. Ideas left: more word-request rows (v4 had 132k), a lower
 begins share, training v4-style data on the large model.

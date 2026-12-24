@@ -93,7 +93,7 @@ def accumulate_grads(model: torch.nn.Module, batches: Iterable[tuple[torch.Tenso
     Plain batches (x, y) with no ignored targets: each mean loss is scaled by 1/k (equal sizes assumed).
     Weighted batches (x, y, w), or targets containing -100: the loss is the weighted mean over all
     non-ignored targets of *all* micro-batches, i.e. every micro-batch sum is divided by the global
-    weight sum (fixed Day 22 session; before, each micro-batch was normalised by its own weight sum).
+    weight sum (before the fix, each micro-batch was normalised by its own weight sum).
     Returns the loss of the whole step (python float).
     """
     k = len(batches)

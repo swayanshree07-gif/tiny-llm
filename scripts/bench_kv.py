@@ -1,4 +1,4 @@
-"""Measure generation speed with and without the KV cache (PLAN Day 24).
+"""Measure generation speed with and without the KV cache.
 
   .venv/bin/python scripts/bench_kv.py --ckpt ckpt/base --out docs/kv_cache.md
 Also checks that greedy outputs are identical in both modes.

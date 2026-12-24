@@ -1,4 +1,4 @@
-"""Re-runnable check of the training data loaders on the real files (PLAN Day 7).
+"""Re-runnable check of the training data loaders on the real files.
 
 Token windows (data/tok/{train,valid}.bin via TokenDataset), for each split:
   1. x, y shape (B, T), dtype int64, contiguous
@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT))
 from tinyllm.data import TokenDataset  # noqa: E402
 from tinyllm.instruct import InstructDataset  # noqa: E402
 
-TRAIN_TOK_S = 88_000  # main-run throughput (docs/bench.md, Day 5 log)
+TRAIN_TOK_S = 88_000  # main-run throughput (docs/bench.md)
 
 
 def main() -> int:

@@ -1,4 +1,4 @@
-"""Re-runnable check of the token files data/tok/*.bin + meta.json (PLAN Day 6).
+"""Re-runnable check of the token files data/tok/*.bin + meta.json.
 
 Checks, for every split in meta.json:
   1. file size == tokens * 2 (uint16) and == meta "tokens"

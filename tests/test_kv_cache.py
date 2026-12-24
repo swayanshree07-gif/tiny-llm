@@ -1,4 +1,4 @@
-"""PLAN Day 24: KV cache gives the same results as recomputing the full context."""
+"""KV cache gives the same results as recomputing the full context."""
 import pytest
 
 torch = pytest.importorskip("torch")
